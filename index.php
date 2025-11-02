@@ -15,16 +15,17 @@ try {
 } catch (PDOException $e) {
     die("Erreur de connexion : " . $e->getMessage());
 }
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if (isset($_POST['action'])) {
-        $action = $_POST['action'];
+if (isset($_POST['action'])) {
+    $action = $_POST['action'];
 
-        // Action: Ajouter une nouvelle tâche
-        if ($action === 'new' && isset($_POST['title']) && !empty(trim($_POST['title']))) {
-            $title = trim($_POST['title']);
-            $stmt = $pdo->prepare("INSERT INTO todo (title, done) VALUES (:title, 0)");
-            $stmt->execute(['title' => $title]);
-        }
+    if ($action === 'new' && isset($_POST['title']) && !empty(trim($_POST['title']))) {
+        $title = trim($_POST['title']);
+        $stmt = $pdo->prepare("INSERT INTO todo (title, done) VALUES (:title, 0)");
+        $stmt->execute(['title' => $title]);
+    } elseif ($action === 'delete' && isset($_POST['id'])) {
+        $id = (int)$_POST['id'];
+        $stmt = $pdo->prepare("DELETE FROM todo WHERE id = :id");
+        $stmt->execute(['id' => $id]);
     }
 }
