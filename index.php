@@ -92,5 +92,32 @@ $taches = $stmt->fetchAll(PDO::FETCH_OBJ);
                         </form>
                     </div>
                 </div>
+                  <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            Mes tâches 
+                            <span class="badge bg-secondary"><?= count($taches) ?></span>
+                        </h5>
+                        
+                        <?php if (empty($taches)): ?>
+                            <div class="alert alert-info" role="alert">
+                                <i class="bi bi-info-circle"></i> Aucune tâche pour le moment.
+                            </div>
+                        <?php else: ?>
+                            <ul class="list-group">
+                                <?php foreach ($taches as $tache): ?>
+                                    <!-- IMPORTANT : Classes conditionnelles -->
+                                    <li class="list-group-item <?= $tache->done ? 'list-group-item-success' : 'list-group-item-warning' ?>">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="flex-grow-1">
+                                                <span style="<?= $tache->done ? 'text-decoration: line-through;' : '' ?>">
+                                                    <?= htmlspecialchars($tache->title) ?>
+                                                </span>
+                                                <br>
+                                                <small class="text-muted">
+                                                    <i class="bi bi-clock"></i> 
+                                                    <?= date('d/m/Y H:i', strtotime($tache->created_at)) ?>
+                                                </small>
+                                            </div>
 </body>
 </html>
