@@ -64,5 +64,33 @@ $taches = $stmt->fetchAll(PDO::FETCH_OBJ);
             </span>
         </div>
     </nav>
+     <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                
+        
+                
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Ajouter une nouvelle tâche</h5>
+                        <form method="post" action="">
+                            <div class="input-group">
+                               
+                                <input type="text" 
+                                       name="title" 
+                                       class="form-control" 
+                                       placeholder="Entrez une nouvelle tâche..." 
+                                       required>
+                                
+                                <button type="submit" 
+                                        name="action" 
+                                        value="new" 
+                                        class="btn btn-primary">
+                                    <i class="bi bi-plus-circle"></i> Ajouter
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
 </body>
 </html>
