@@ -1,93 +1,363 @@
-# todo-app
+# Todo List Application
 
+Une application web simple et élégante de gestion de tâches développée en PHP/MySQL avec Bootstrap.
 
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![PHP](https://img.shields.io/badge/PHP-8.x-purple.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-## Getting started
+## Aperçu
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Application de gestion de tâches permettant de :
+- Ajouter de nouvelles tâches
+- Marquer les tâches comme terminées/non terminées
+- Supprimer les tâches
+- Visualiser toutes les tâches avec code couleur
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Fonctionnalités
 
-## Add your files
+- **CRUD complet** : Create, Read, Update, Delete
+- **Interface responsive** : Fonctionne sur mobile, tablette et desktop
+- **Code couleur intuitif** :
+  - 🟢 Vert : Tâches terminées
+  - 🟠 Orange : Tâches en cours
+- **Sécurité** : Protection contre les injections SQL et XSS
+- **Tri automatique** : Affichage par ordre chronologique (plus récent en premier)
+- **Confirmation** : Demande de confirmation avant suppression
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Technologies Utilisées
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/mohsan2/todo-app.git
-git branch -M main
-git push -uf origin main
-```
+- **Backend** : PHP 8.x avec PDO
+- **Base de données** : MySQL / MariaDB
+- **Frontend** : HTML5, CSS3, Bootstrap 5.3
+- **Icônes** : Bootstrap Icons
+- **Serveur** : Apache (XAMPP/WAMP)
 
-## Integrate with your tools
+## Prérequis
 
-- [ ] [Set up project integrations](https://gitlab.com/mohsan2/todo-app/-/settings/integrations)
+Avant de commencer, assurez-vous d'avoir installé :
 
-## Collaborate with your team
+- PHP >= 7.4
+- MySQL >= 5.7 ou MariaDB >= 10.2
+- Apache (ou tout serveur web supportant PHP)
+- Un navigateur web moderne
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+**Recommandé :**
+- XAMPP ou WAMP (tout-en-un)
+- phpMyAdmin (pour la gestion de la base de données)
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Étape 1 : Cloner le Projet
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```bash
+# Via Git
+git clone https://gitlab.com/votre-username/todo-app.git
+cd todo-app
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+# Ou télécharger le ZIP et extraire dans votre dossier web
+# Par exemple : C:\xampp\htdocs\todo-app
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Étape 2 : Configuration de la Base de Données
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+#### Option A : Installation Automatique (Recommandée)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+1. Démarrez XAMPP/WAMP (Apache et MySQL)
+2. Accédez à `http://localhost/todo-app/setup.php`
+3. Suivez les instructions à l'écran
+4. Supprimez `setup.php` après installation
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+#### Option B : Installation Manuelle
+
+1. Ouvrez phpMyAdmin : `http://localhost/phpmyadmin`
+2. Créez une nouvelle base de données nommée `todolist`
+3. Exécutez le script SQL suivant :
+
+```sql
+CREATE DATABASE IF NOT EXISTS todolist;
+USE todolist;
+
+CREATE TABLE IF NOT EXISTS `todo` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `title` varchar(2048) NOT NULL,
+  `done` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+### Étape 3 : Configuration de l'Application
+
+Ouvrez `index.php` et modifiez les constantes de connexion si nécessaire :
+
+```php
+define('DB_USER', 'root');        // Votre nom d'utilisateur MySQL
+define('DB_PASS', '');            // Votre mot de passe MySQL
+define('DB_NAME', 'todolist');    // Nom de la base de données
+define('DB_HOST', '127.0.0.1');   // Hôte MySQL
+define('DB_PORT', '3306');        // Port MySQL
+```
+
+### Étape 4 : Lancer l'Application
+
+1. Démarrez Apache et MySQL via XAMPP/WAMP
+2. Accédez à `http://localhost/todo-app/index.php`
+3. L'application est prête ! 
+
+## Utilisation
+
+### Ajouter une Tâche
+
+1. Tapez le titre de la tâche dans le champ de saisie
+2. Cliquez sur le bouton **Ajouter**
+3. La tâche apparaît en haut de la liste en orange (non terminée)
+
+### Marquer une Tâche comme Terminée
+
+1. Cliquez sur le bouton **✓** (vert) à droite de la tâche
+2. La tâche devient verte et le texte est barré
+3. Cliquez à nouveau pour la marquer comme non terminée
+
+### Supprimer une Tâche
+
+1. Cliquez sur le bouton **🗑️** (rouge) à droite de la tâche
+2. Confirmez la suppression dans la boîte de dialogue
+3. La tâche est définitivement supprimée
+
+## Structure du Projet
+
+```
+todo-app/
+├── index.php           # Application principale (backend + frontend)
+├── setup.php          # Script d'installation automatique (optionnel)
+├── README.md          # Ce fichier
+├── .gitignore         # Fichiers à ignorer par Git
+└── screenshots/       # Captures d'écran (optionnel)
+```
+
+## Sécurité
+
+L'application implémente plusieurs mesures de sécurité :
+
+- **Requêtes préparées PDO** : Protection contre les injections SQL
+- **htmlspecialchars()** : Protection contre les attaques XSS
+- **Validation des entrées** : Vérification des données avant traitement
+- **Casting de types** : Conversion sécurisée des IDs en entiers
+- **Pattern Post-Redirect-Get** : Évite la resoumission de formulaires
+
+## Personnalisation
+
+### Changer les Couleurs
+
+Dans `index.php`, modifiez les classes Bootstrap :
+
+```html
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-primary">  <!-- Changez bg-primary -->
+
+<!-- Tâches terminées -->
+<li class="list-group-item-success">  <!-- Changez success pour une autre couleur -->
+
+<!-- Tâches en cours -->
+<li class="list-group-item-warning">  <!-- Changez warning pour une autre couleur -->
+```
+
+Couleurs Bootstrap disponibles : `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark`
+
+### Modifier le Titre
+
+```html
+<title>Todo List Application</title>  <!-- Dans <head> -->
+<span class="navbar-brand">Votre Titre</span>  <!-- Dans la navbar -->
+```
+
+## Résolution de Problèmes
+
+### Erreur de Connexion à la Base de Données
+
+**Problème :** "Erreur de connexion : ..."
+
+**Solutions :**
+- Vérifiez que MySQL est démarré
+- Vérifiez les identifiants dans `index.php`
+- Vérifiez que la base de données `todolist` existe
+- Testez la connexion via phpMyAdmin
+
+### Page Blanche
+
+**Problème :** La page ne s'affiche pas
+
+**Solutions :**
+- Vérifiez que PHP est installé : `php -v`
+- Activez l'affichage des erreurs dans php.ini
+- Consultez les logs Apache
+- Vérifiez les permissions des fichiers
+
+### Les Tâches ne s'Ajoutent Pas
+
+**Problème :** Le formulaire ne fonctionne pas
+
+**Solutions :**
+- Vérifiez la console du navigateur (F12)
+- Vérifiez que la table `todo` existe
+- Vérifiez les permissions de la base de données
+- Testez avec une requête SQL directe dans phpMyAdmin
+
+## Tests
+
+### Tests Manuels
+
+Vérifiez les fonctionnalités suivantes :
+
+- [ ] Ajout d'une tâche
+- [ ] Affichage de la liste des tâches
+- [ ] Marquage comme terminée/non terminée
+- [ ] Suppression d'une tâche
+- [ ] Responsive design (mobile)
+- [ ] Tri chronologique
+- [ ] Code couleur correct
+- [ ] Confirmation avant suppression
+
+### Tests de Sécurité
+
+Testez avec ces entrées :
+
+- `<script>alert('XSS')</script>` → Doit être échappé
+- `'; DROP TABLE todo; --` → Doit être bloqué par les requêtes préparées
+
+## Base de Données
+
+### Structure de la Table `todo`
+
+| Colonne | Type | Description |
+|---------|------|-------------|
+| `id` | BIGINT(20) | Clé primaire auto-incrémentée |
+| `title` | VARCHAR(2048) | Titre de la tâche |
+| `done` | TINYINT(1) | Statut : 0 = non fait, 1 = fait |
+| `created_at` | TIMESTAMP | Date et heure de création |
+
+### Requêtes Utiles
+
+```sql
+-- Voir toutes les tâches
+SELECT * FROM todo ORDER BY created_at DESC;
+
+-- Compter les tâches terminées
+SELECT COUNT(*) FROM todo WHERE done = 1;
+
+-- Compter les tâches en cours
+SELECT COUNT(*) FROM todo WHERE done = 0;
+
+-- Supprimer toutes les tâches terminées
+DELETE FROM todo WHERE done = 1;
+
+-- Réinitialiser toutes les tâches
+UPDATE todo SET done = 0;
+```
+
+## Améliorations Futures
+
+Fonctionnalités prévues :
+
+- [ ] Système d'authentification multi-utilisateurs
+- [ ] Modification inline des tâches
+- [ ] Catégories et tags
+- [ ] Dates d'échéance
+- [ ] Priorités (haute, moyenne, basse)
+- [ ] Filtres (toutes/terminées/en cours)
+- [ ] Recherche de tâches
+- [ ] Export CSV/PDF
+- [ ] Mode dark
+- [ ] API REST
+- [ ] Application mobile (PWA)
+- [ ] Notifications
+
+## Contribution
+
+Ce projet a été développé en binôme :
+
+- **Backend Developer** : hassan azeroual
+  - Configuration et connexion à la base de données
+  - Implémentation du CRUD (Create, Read, Update, Delete)
+  - Sécurité et validation des données
+
+- **Frontend Developer** : 4lucard7
+  - Interface utilisateur avec Bootstrap
+  - Design responsive
+  - Expérience utilisateur (UX/UI)
+
+### Comment Contribuer
+
+Les contributions sont les bienvenues ! Pour contribuer :
+
+1. **Fork** le projet
+2. Créez une **branche feature** : `git checkout -b feature/AmazingFeature`
+3. **Committez** vos changements : `git commit -m 'Add some AmazingFeature'`
+4. **Pushez** vers la branche : `git push origin feature/AmazingFeature`
+5. Ouvrez une **Pull Request**
+
+## Changelog
+
+### Version 1.0.0 (02 Nov 2025)
+
+- Première version stable
+- CRUD complet fonctionnel
+- Interface Bootstrap responsive
+- Sécurité implémentée (SQL injection, XSS)
+- Support mobile/tablette/desktop
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
+
+```
+MIT License
+
+Copyright (c) 2025 hassan azeroual & 4lucard7
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Support
+
+Pour toute question ou problème :
+
+- Email : mohamedmaftouh0@gmail.com
+
+## 🙏 Remerciements
+
+- **OFPPT** - Office de la Formation Professionnelle et de la Promotion du Travail
+- **Module M202** - Approche Agile
+- **Bootstrap Team** - Pour le framework CSS
+- **PHP Community** - Pour la documentation et les ressources
+
+## Liens Utiles
+
+- [Documentation PHP](https://www.php.net/manual/fr/)
+- [Documentation MySQL](https://dev.mysql.com/doc/)
+- [Documentation Bootstrap](https://getbootstrap.com/docs/5.3/)
+- [Git Documentation](https://git-scm.com/doc)
+- [XAMPP](https://www.apachefriends.org/)
+
+---
+
+**Développé by Hassan&Mohamed**
+
+*Dernière mise à jour : 02 Novembre 2025*
